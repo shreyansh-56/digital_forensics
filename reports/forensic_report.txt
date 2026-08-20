@@ -1,0 +1,168 @@
+════════════════════════════════════════════════════════════════════
+  DIGITAL FORENSIC REPORT — VEHICLE CYBERSECURITY INCIDENT
+════════════════════════════════════════════════════════════════════
+  Case Reference  : VEH-CYBER-20260624-001
+  Report Generated: 2026-06-24 09:07:46 UTC
+  Investigator    : [Shreyansh Subham / PES University]
+  Classification  : CONFIDENTIAL — FOR COURT USE ONLY
+════════════════════════════════════════════════════════════════════
+
+════════════════════════════════════════════════════════════════════
+  1. VEHICLE UNDER INVESTIGATION
+════════════════════════════════════════════════════════════════════
+
+  vin                     : 1HGCM82633A123456
+  plate                   : KA01AB1234
+  model                   : Tata Nexon EV Prime 2024
+  manufacture_year        : 2024
+  color                   : Pristine White
+  fuel_type               : Electric
+  mileage_km              : 18423
+
+════════════════════════════════════════════════════════════════════
+  2. CAN BUS ANOMALY SUMMARY
+════════════════════════════════════════════════════════════════════
+
+  Total anomalous CAN frames indexed: 3
+
+  [1] Severity  : CRITICAL
+       Timestamp : 2026-01-01T14:22:01Z
+       CAN ID    : 0x200
+       Payload   : DEADFFFF00000002
+       Reason    : KNOWN_ATTACK:deploy_airbags
+       Location  : Indiranagar Signal, Bengaluru
+       GPS       : 12.9752484, 77.5979416
+
+  [2] Severity  : HIGH
+       Timestamp : 2026-01-01T14:21:54Z
+       CAN ID    : 0x300
+       Payload   : 01C0FFEE00000003
+       Reason    : KNOWN_ATTACK:start_engine
+       Location  : Outer Ring Road, Domlur, Bengaluru
+       GPS       : 12.9750484, 77.5976416
+
+  [3] Severity  : MEDIUM
+       Timestamp : 2026-01-01T14:21:46Z
+       CAN ID    : 0x100
+       Payload   : FFAA000000000001
+       Reason    : KNOWN_ATTACK:unlock_door
+       Location  : Outer Ring Road, Domlur, Bengaluru
+       GPS       : 12.9748484, 77.5973416
+
+
+════════════════════════════════════════════════════════════════════
+  3. ML IDS ALERT LOG
+════════════════════════════════════════════════════════════════════
+
+  2026-06-24T09:07:27.347575Z  CAN=0x0B0  Severity=MEDIUM  Reason=SUSPICIOUS_CAN_ID
+  2026-06-24T09:07:27.651464Z  CAN=0x0B0  Severity=MEDIUM  Reason=SUSPICIOUS_CAN_ID
+  2026-06-24T09:07:27.961847Z  CAN=0x0B0  Severity=MEDIUM  Reason=SUSPICIOUS_CAN_ID
+  2026-06-24T09:07:28.106209Z  CAN=0x110  Severity=MEDIUM  Reason=19.34
+  2026-06-24T09:07:28.107601Z  CAN=0x0A0  Severity=MEDIUM  Reason=0.61
+  2026-06-24T09:07:28.266748Z  CAN=0x0B0  Severity=MEDIUM  Reason=SUSPICIOUS_CAN_ID
+  2026-06-24T09:07:28.310550Z  CAN=0x0E0  Severity=MEDIUM  Reason=14.19
+  2026-06-24T09:07:28.312105Z  CAN=0x0A0  Severity=MEDIUM  Reason=48.0
+  2026-06-24T09:07:28.717276Z  CAN=0x130  Severity=MEDIUM  Reason=21.21
+  2026-06-24T09:07:28.718819Z  CAN=0x0E0  Severity=MEDIUM  Reason=6.61
+
+════════════════════════════════════════════════════════════════════
+  4. BLUETOOTH DEVICE ATTRIBUTION
+════════════════════════════════════════════════════════════════════
+
+  Devices connected during attack window (±5 min of 2026-01-01T14:22:01Z):
+
+  📱 Device Name  : OnePlus 11R
+     MAC Address  : AA:BB:CC:DD:EE:FF
+     Owner Alias  : Suspect-Alpha
+     Connected At : 2026-01-01T14:17:46Z
+     Disconnected : STILL CONNECTED
+     Signal (RSSI): -62 dBm
+
+  ⚠  SUSPECT Device Name  : Unknown BLE Device
+     MAC Address  : DE:AD:BE:EF:CA:FE
+     Owner Alias  : UNKNOWN
+     Connected At : 2026-01-01T14:20:16Z
+     Disconnected : 2026-01-01T14:22:16Z
+     Signal (RSSI): -88 dBm
+
+
+════════════════════════════════════════════════════════════════════
+  5. GPS LOCATION EVIDENCE
+════════════════════════════════════════════════════════════════════
+
+  Attack: KNOWN_ATTACK:deploy_airbags
+    Timestamp  : 2026-01-01T14:22:01Z
+    Latitude   : 12.9764258°N
+    Longitude  : 77.5986465°E
+    Speed      : 42.0 km/h
+    Altitude   : 920.3 m
+    Satellites : 8  HDOP: 1.12
+    Landmark   : Indiranagar Signal, Bengaluru
+
+  Attack: KNOWN_ATTACK:start_engine
+    Timestamp  : 2026-01-01T14:21:54Z
+    Latitude   : 12.9756873°N
+    Longitude  : 77.5980338°E
+    Speed      : 42.0 km/h
+    Altitude   : 919.6 m
+    Satellites : 12  HDOP: 1.17
+    Landmark   : Outer Ring Road, Domlur, Bengaluru
+
+  Attack: KNOWN_ATTACK:unlock_door
+    Timestamp  : 2026-01-01T14:21:46Z
+    Latitude   : 12.9748484°N
+    Longitude  : 77.5973416°E
+    Speed      : 42.0 km/h
+    Altitude   : 920.5 m
+    Satellites : 11  HDOP: 1.32
+    Landmark   : Outer Ring Road, Domlur, Bengaluru
+
+
+════════════════════════════════════════════════════════════════════
+  6. INFOTAINMENT EVENT TIMELINE (±5 min of attack)
+════════════════════════════════════════════════════════════════════
+
+  2026-01-01T14:17:46Z  [SYSTEM     ]  Bluetooth connected: OnePlus 11R (AA:BB:CC:DD:EE:FF)  [AA:BB:CC:DD:EE:FF]
+  2026-01-01T14:19:46Z  [CALL       ]  Outgoing call to +91-98XXXXXXXX  [AA:BB:CC:DD:EE:FF]
+  2026-01-01T14:21:41Z  [SYSTEM     ]  Unknown BLE device scanned: DE:AD:BE:EF:CA:FE  [DE:AD:BE:EF:CA:FE]
+  2026-01-01T14:21:46Z  [SYSTEM     ]  ⚠  Unexpected door-unlock event (no key proximity)
+  2026-01-01T14:21:54Z  [SYSTEM     ]  ⚠  Engine-start command received (no ignition button pressed)
+  2026-01-01T14:22:01Z  [SYSTEM     ]  CRITICAL — Airbag-deploy command detected on CAN bus
+  2026-01-01T14:22:46Z  [SYSTEM     ]  Vehicle safety system self-test triggered
+
+════════════════════════════════════════════════════════════════════
+  7. CHAIN OF CUSTODY & EVIDENCE INTEGRITY
+════════════════════════════════════════════════════════════════════
+
+  All CAN bus data was captured via a cryptographic SHA-256
+  hash chain (see forensic_logs/forensic_chain.jsonl).
+  Each log entry's hash encodes the previous entry's hash,
+  making retroactive tampering mathematically detectable.
+
+  Chain verification should be run with:
+    from step2_crypto_logger import verify_chain
+    result = verify_chain()
+
+  The chain is considered INTACT if result['valid'] == True.
+
+════════════════════════════════════════════════════════════════════
+  8. FORENSIC CONCLUSION & ATTRIBUTION
+════════════════════════════════════════════════════════════════════
+
+  Based on the correlation of:
+    (a) CAN bus anomaly timestamps (forensic chain)
+    (b) ML-IDS reconstruction error alerts
+    (c) Bluetooth proximity records
+    (d) GPS positioning data
+    (e) Infotainment event log
+
+  The device most closely associated with the attack is:
+    OnePlus 11R (owner: Suspect-Alpha, MAC: AA:BB:CC:DD:EE:FF)
+
+  This report, together with the cryptographically-verified
+  forensic_chain.jsonl, constitutes digital evidence suitable
+  for presentation in legal proceedings.
+
+════════════════════════════════════════════════════════════════════
+  END OF REPORT
+════════════════════════════════════════════════════════════════════

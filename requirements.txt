@@ -1,0 +1,12 @@
+flask
+joblib
+llama-index-core
+llama-index-embeddings-huggingface
+llama-index-llms-ollama
+numpy
+openpyxl
+pandas
+python-can
+requests
+scikit-learn
+torch
